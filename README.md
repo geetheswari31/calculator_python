@@ -28,7 +28,7 @@ pycalc/
 │   ├── config.py     # PYCALC_* environment configuration
 │   ├── engine.py     # Safe AST expression evaluator (float & decimal)
 │   ├── errors.py     # Typed domain exceptions
-│   └── logging.py    # Structured JSON logger with request_id context
+│   └── app_logging.py # Structured JSON logger with request_id context
 └── tests/
     ├── test_engine.py
     ├── test_security.py

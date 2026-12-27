@@ -41,7 +41,7 @@ from pycalc.errors import (
     OverflowResultError,
     UnsupportedOperationError,
 )
-from pycalc.logging import configure_logging, request_id_var
+from pycalc.app_logging import configure_logging, request_id_var
 
 logger = logging.getLogger("pycalc.api")
 

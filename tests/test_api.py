@@ -159,7 +159,7 @@ def test_json_logging_cors_and_trusted_proxy() -> None:
     import json
     import logging
 
-    from pycalc.logging import JsonFormatter
+    from pycalc.app_logging import JsonFormatter
 
     app = create_app(
         Settings(
