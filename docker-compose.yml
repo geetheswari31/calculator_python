@@ -1,0 +1,45 @@
+services:
+  pycalc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pycalc-service:1.0.0
+    ports:
+      - "${PYCALC_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PYCALC_ENV: production
+      PYCALC_HOST: 0.0.0.0
+      PYCALC_PORT: "8000"
+      PYCALC_LOG_JSON: "true"
+      PYCALC_WORKERS: "${PYCALC_WORKERS:-2}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+        reservations:
+          cpus: "0.25"
+          memory: 64M
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).read()",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
