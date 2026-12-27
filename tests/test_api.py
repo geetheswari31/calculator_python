@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from pycalc.api import create_app
+from pycalc.api import app, create_app
 from pycalc.config import Settings
 
 
@@ -20,6 +20,12 @@ def client() -> TestClient:
         )
     )
     return TestClient(app)
+
+
+def test_deployment_app_export() -> None:
+    response = TestClient(app).get("/health/live")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
 
 
 def test_health_probes(client: TestClient) -> None:

@@ -512,3 +512,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return BatchResponse(results=results, request_id=req_id)
 
     return app
+
+
+app = create_app()
